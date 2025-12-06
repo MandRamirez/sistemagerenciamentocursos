@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Categorias</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Gerenciamento de Categorias</h1>
+            <p>Administre as categorias de cursos</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Home</a>
+            <a href="/categorias/novo" class="admin-btn">➕ Nova Categoria</a>
+            <a href="/professores" class="admin-btn">👨‍🏫 Professores</a>
+            <a href="/cursos" class="admin-btn">📖 Cursos</a>
+        </div>
+        
+        <!-- Tabela -->
+        <div class="table-container">
+            <h2 class="section-title">Lista de Categorias</h2>
+            
+            <div th:if="${#lists.isEmpty(categorias)}" class="alert alert-info">
+                <p>Nenhuma categoria cadastrada.</p>
+            </div>
+            
+            <table class="data-table" th:if="${!#lists.isEmpty(categorias)}">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Quantidade de Cursos</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="categoria : ${categorias}">
+                        <td th:text="${categoria.id}"></td>
+                        <td th:text="${categoria.nome}"></td>
+                        <td th:text="${categoria.cursos != null ? categoria.cursos.size() : 0}"></td>
+                        <td>
+                            <a th:href="@{/categorias/editar/{id}(id=${categoria.id})}" class="btn-edit">✏️ Editar</a>
+                            <a th:href="@{/categorias/excluir/{id}(id=${categoria.id})}" 
+                               class="btn-delete"
+                               onclick="return confirm('Tem certeza que deseja excluir esta categoria?')">
+                               🗑️ Excluir
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

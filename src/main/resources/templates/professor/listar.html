@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Professores</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👨‍🏫 Gerenciamento de Professores</h1>
+            <p>Administre os professores cadastrados</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Home</a>
+            <a href="/professores/novo" class="admin-btn">➕ Novo Professor</a>
+            <a href="/categorias" class="admin-btn">📚 Categorias</a>
+            <a href="/cursos" class="admin-btn">📖 Cursos</a>
+        </div>
+        
+        <!-- Tabela -->
+        <div class="table-container">
+            <h2 class="section-title">Lista de Professores</h2>
+            
+            <div th:if="${#lists.isEmpty(professores)}" class="alert alert-info">
+                <p>Nenhum professor cadastrado.</p>
+            </div>
+            
+            <table class="data-table" th:if="${!#lists.isEmpty(professores)}">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagem</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="professor : ${professores}">
+                        <td th:text="${professor.id}"></td>
+                        <td>
+                            <img th:src="${professor.imagem != null and !professor.imagem.isEmpty()} ? ${professor.imagem} : 'https://via.placeholder.com/50?text=👨‍🏫'" 
+                                 th:alt="${professor.nome}">
+                        </td>
+                        <td th:text="${professor.nome}"></td>
+                        <td th:text="${professor.email}"></td>
+                        <td>
+                            <a th:href="@{/professores/editar/{id}(id=${professor.id})}" class="btn-edit">✏️ Editar</a>
+                            <a th:href="@{/professores/excluir/{id}(id=${professor.id})}" 
+                               class="btn-delete"
+                               onclick="return confirm('Tem certeza que deseja excluir este professor?')">
+                               🗑️ Excluir
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cursos</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Sistema de Gerenciamento de Cursos</h1>
+            <p>Encontre o curso perfeito para você!</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/professores" class="admin-btn">👨‍🏫 Gerenciar Professores</a>
+            <a href="/categorias" class="admin-btn">📚 Gerenciar Categorias</a>
+            <a href="/cursos" class="admin-btn">📖 Gerenciar Cursos</a>
+        </div>
+        
+        <!-- Navegação -->
+        <div class="nav">
+            <div class="nav-categories">
+                <a href="/" class="nav-btn" th:classappend="${categoriaSelecionada == null and termoBusca == null} ? 'active' : ''">
+                    🏠 Todos os Cursos
+                </a>
+                <a th:each="cat : ${categorias}" 
+                   th:href="@{/categoria/{id}(id=${cat.id})}" 
+                   class="nav-btn"
+                   th:classappend="${categoriaSelecionada != null and categoriaSelecionada.id == cat.id} ? 'active' : ''"
+                   th:text="${cat.nome}">
+                </a>
+            </div>
+            
+            <form action="/buscar" method="get" class="search-form">
+                <input type="text" 
+                       name="termo" 
+                       placeholder="Buscar curso..." 
+                       class="search-input"
+                       th:value="${termoBusca}">
+                <button type="submit" class="search-btn">🔍 Buscar</button>
+            </form>
+        </div>
+        
+        <!-- Conteúdo -->
+        <div class="content">
+            <h2 class="section-title">
+                <span th:if="${categoriaSelecionada != null}" th:text="'Cursos de ' + ${categoriaSelecionada.nome}"></span>
+                <span th:if="${termoBusca != null}" th:text="'Resultados para: ' + ${termoBusca}"></span>
+                <span th:if="${categoriaSelecionada == null and termoBusca == null}">Todos os Cursos Disponíveis</span>
+            </h2>
+            
+            <!-- Mensagem se não houver cursos -->
+            <div th:if="${#lists.isEmpty(cursos)}" class="alert alert-info">
+                <p>Nenhum curso encontrado.</p>
+            </div>
+            
+            <!-- Grid de Cursos -->
+            <div class="courses-grid">
+                <div th:each="curso : ${cursos}" class="course-card">
+                    <img th:src="${curso.imagem != null and !curso.imagem.isEmpty()} ? ${curso.imagem} : 'https://via.placeholder.com/300x200?text=Sem+Imagem'" 
+                         th:alt="${curso.nome}" 
+                         class="course-image">
+                    <div class="course-info">
+                        <h3 class="course-title" th:text="${curso.nome}"></h3>
+                        <span class="course-category" th:text="${curso.categoria.nome}"></span>
+                        <p class="course-professor">
+                            👨‍🏫 Professor: <strong th:text="${curso.professor.nome}"></strong>
+                        </p>
+                        <p class="course-dates">
+                            📅 <span th:text="${#temporals.format(curso.dataInicio, 'dd/MM/yyyy')}"></span> 
+                            até 
+                            <span th:text="${#temporals.format(curso.dataFinal, 'dd/MM/yyyy')}"></span>
+                        </p>
+                        <p class="course-description" th:text="${#strings.abbreviate(curso.descricao, 100)}"></p>
+                        <a th:href="@{/curso/{id}(id=${curso.id})}" class="btn-primary">Ver Detalhes →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

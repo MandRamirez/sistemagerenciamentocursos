@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Professor</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👨‍🏫 <span th:text="${professor.id != null} ? 'Editar Professor' : 'Novo Professor'"></span></h1>
+            <p>Preencha os dados do professor</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Home</a>
+            <a href="/professores" class="admin-btn">📋 Lista de Professores</a>
+        </div>
+        
+        <!-- Formulário -->
+        <div class="form-container">
+            <form th:action="@{/professores/salvar}" th:object="${professor}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" 
+                           id="nome" 
+                           th:field="*{nome}" 
+                           class="form-control"
+                           placeholder="Digite o nome do professor"
+                           required>
+                    <span class="error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" 
+                           id="email" 
+                           th:field="*{email}" 
+                           class="form-control"
+                           placeholder="professor@email.com"
+                           required>
+                    <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="imagem">URL da Imagem</label>
+                    <input type="url" 
+                           id="imagem" 
+                           th:field="*{imagem}" 
+                           class="form-control"
+                           placeholder="https://exemplo.com/imagem.jpg">
+                    <small style="color: #666;">Deixe em branco para usar a imagem padrão</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">💾 Salvar</button>
+                    <a href="/professores" class="btn-cancel">❌ Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

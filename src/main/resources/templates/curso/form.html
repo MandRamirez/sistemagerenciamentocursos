@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Curso</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📖 <span th:text="${curso.id != null} ? 'Editar Curso' : 'Novo Curso'"></span></h1>
+            <p>Preencha os dados do curso</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Home</a>
+            <a href="/cursos" class="admin-btn">📋 Lista de Cursos</a>
+        </div>
+        
+        <!-- Formulário -->
+        <div class="form-container">
+            <form th:action="@{/cursos/salvar}" th:object="${curso}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="form-group">
+                    <label for="nome">Nome do Curso *</label>
+                    <input type="text" 
+                           id="nome" 
+                           th:field="*{nome}" 
+                           class="form-control"
+                           placeholder="Digite o nome do curso"
+                           required>
+                    <span class="error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descricao">Descrição *</label>
+                    <textarea id="descricao" 
+                              th:field="*{descricao}" 
+                              class="form-control"
+                              placeholder="Descreva o conteúdo e objetivos do curso"
+                              required></textarea>
+                    <span class="error" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categoria">Categoria *</label>
+                    <select id="categoria" 
+                            th:field="*{categoria.id}" 
+                            class="form-control"
+                            required>
+                        <option value="">Selecione uma categoria</option>
+                        <option th:each="cat : ${categorias}" 
+                                th:value="${cat.id}" 
+                                th:text="${cat.nome}"></option>
+                    </select>
+                    <span class="error" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="professor">Professor *</label>
+                    <select id="professor" 
+                            th:field="*{professor.id}" 
+                            class="form-control"
+                            required>
+                        <option value="">Selecione um professor</option>
+                        <option th:each="prof : ${professores}" 
+                                th:value="${prof.id}" 
+                                th:text="${prof.nome}"></option>
+                    </select>
+                    <span class="error" th:if="${#fields.hasErrors('professor')}" th:errors="*{professor}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dataInicio">Data de Início *</label>
+                    <input type="date" 
+                           id="dataInicio" 
+                           th:field="*{dataInicio}" 
+                           class="form-control"
+                           required>
+                    <span class="error" th:if="${#fields.hasErrors('dataInicio')}" th:errors="*{dataInicio}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dataFinal">Data Final *</label>
+                    <input type="date" 
+                           id="dataFinal" 
+                           th:field="*{dataFinal}" 
+                           class="form-control"
+                           required>
+                    <span class="error" th:if="${#fields.hasErrors('dataFinal')}" th:errors="*{dataFinal}"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="imagem">URL da Imagem</label>
+                    <input type="url" 
+                           id="imagem" 
+                           th:field="*{imagem}" 
+                           class="form-control"
+                           placeholder="https://exemplo.com/imagem.jpg">
+                    <small style="color: #666;">Deixe em branco para usar a imagem padrão</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">💾 Salvar</button>
+                    <a href="/cursos" class="btn-cancel">❌ Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

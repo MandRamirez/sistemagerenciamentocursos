@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Categoria</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 <span th:text="${categoria.id != null} ? 'Editar Categoria' : 'Nova Categoria'"></span></h1>
+            <p>Preencha os dados da categoria</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Home</a>
+            <a href="/categorias" class="admin-btn">📋 Lista de Categorias</a>
+        </div>
+        
+        <!-- Formulário -->
+        <div class="form-container">
+            <form th:action="@{/categorias/salvar}" th:object="${categoria}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="form-group">
+                    <label for="nome">Nome da Categoria *</label>
+                    <input type="text" 
+                           id="nome" 
+                           th:field="*{nome}" 
+                           class="form-control"
+                           placeholder="Ex: Programação, Design, Marketing..."
+                           required>
+                    <span class="error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">💾 Salvar</button>
+                    <a href="/categorias" class="btn-cancel">❌ Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Curso</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Detalhes do Curso</h1>
+            <p>Todas as informações sobre o curso</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Voltar para Home</a>
+            <a href="/cursos" class="admin-btn">📖 Gerenciar Cursos</a>
+        </div>
+        
+        <!-- Navegação -->
+        <div class="nav">
+            <div class="nav-categories">
+                <a href="/" class="nav-btn">🏠 Todos os Cursos</a>
+                <a th:each="cat : ${categorias}" 
+                   th:href="@{/categoria/{id}(id=${cat.id})}" 
+                   class="nav-btn"
+                   th:text="${cat.nome}">
+                </a>
+            </div>
+        </div>
+        
+        <!-- Detalhes do Curso -->
+        <div class="content" th:if="${curso != null}">
+            <div class="course-details">
+                <div class="course-details-header">
+                    <div>
+                        <img th:src="${curso.imagem != null and !curso.imagem.isEmpty()} ? ${curso.imagem} : 'https://via.placeholder.com/400x300?text=Sem+Imagem'" 
+                             th:alt="${curso.nome}" 
+                             class="course-details-image">
+                    </div>
+                    <div class="course-details-info">
+                        <h2 th:text="${curso.nome}"></h2>
+                        
+                        <div class="info-item">
+                            <span class="info-label">📚 Categoria:</span>
+                            <span th:text="${curso.categoria.nome}"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">👨‍🏫 Professor:</span>
+                            <span th:text="${curso.professor.nome}"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">📧 Email do Professor:</span>
+                            <span th:text="${curso.professor.email}"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">📅 Data de Início:</span>
+                            <span th:text="${#temporals.format(curso.dataInicio, 'dd/MM/yyyy')}"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">📅 Data Final:</span>
+                            <span th:text="${#temporals.format(curso.dataFinal, 'dd/MM/yyyy')}"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: #667eea; margin-bottom: 15px; font-size: 1.5em;">📝 Descrição do Curso</h3>
+                    <p class="course-description" th:text="${curso.descricao}" style="font-size: 1.1em; line-height: 1.8;"></p>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <a href="/" class="btn-primary" style="margin-right: 10px;">← Voltar para Home</a>
+                    <a th:href="@{/categoria/{id}(id=${curso.categoria.id})}" class="btn-primary">
+                        Ver mais cursos de <span th:text="${curso.categoria.nome}"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mensagem se curso não encontrado -->
+        <div class="content" th:if="${curso == null}">
+            <div class="alert alert-info">
+                <p>Curso não encontrado.</p>
+                <a href="/" class="btn-primary">Voltar para Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

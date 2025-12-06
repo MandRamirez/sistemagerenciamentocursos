@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cursos</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📖 Gerenciamento de Cursos</h1>
+            <p>Administre os cursos cadastrados</p>
+        </div>
+        
+        <!-- Menu Admin -->
+        <div class="admin-menu">
+            <a href="/" class="admin-btn">🏠 Home</a>
+            <a href="/cursos/novo" class="admin-btn">➕ Novo Curso</a>
+            <a href="/professores" class="admin-btn">👨‍🏫 Professores</a>
+            <a href="/categorias" class="admin-btn">📚 Categorias</a>
+        </div>
+        
+        <!-- Tabela -->
+        <div class="table-container">
+            <h2 class="section-title">Lista de Cursos</h2>
+            
+            <div th:if="${#lists.isEmpty(cursos)}" class="alert alert-info">
+                <p>Nenhum curso cadastrado.</p>
+            </div>
+            
+            <table class="data-table" th:if="${!#lists.isEmpty(cursos)}">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagem</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Professor</th>
+                        <th>Data Início</th>
+                        <th>Data Final</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="curso : ${cursos}">
+                        <td th:text="${curso.id}"></td>
+                        <td>
+                            <img th:src="${curso.imagem != null and !curso.imagem.isEmpty()} ? ${curso.imagem} : 'https://via.placeholder.com/50?text=📖'" 
+                                 th:alt="${curso.nome}">
+                        </td>
+                        <td th:text="${curso.nome}"></td>
+                        <td th:text="${curso.categoria.nome}"></td>
+                        <td th:text="${curso.professor.nome}"></td>
+                        <td th:text="${#temporals.format(curso.dataInicio, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${#temporals.format(curso.dataFinal, 'dd/MM/yyyy')}"></td>
+                        <td>
+                            <a th:href="@{/cursos/editar/{id}(id=${curso.id})}" class="btn-edit">✏️ Editar</a>
+                            <a th:href="@{/cursos/excluir/{id}(id=${curso.id})}" 
+                               class="btn-delete"
+                               onclick="return confirm('Tem certeza que deseja excluir este curso?')">
+                               🗑️ Excluir
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
